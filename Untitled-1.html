@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>For My Father</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 90%;
+      max-width: 500px;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.8em;
+    }
+
+    .poem {
+      margin-top: 15px;
+      line-height: 1.7;
+      font-size: 1em;
+      white-space: pre-wrap;
+      text-align: left;
+      max-height: 50vh;
+      overflow-y: auto;
+      border-left: 2px solid rgba(255,255,255,0.4);
+      padding-left: 10px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      background: #ffd700;
+      color: #333;
+      font-weight: bold;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      background: white;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
+    }
+
+    .tap-indicator {
+      font-size: 0.8em;
+      opacity: 0.7;
+      margin-top: 10px;
+    }
+
+    .glow {
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #fff; }
+      to { text-shadow: 0 0 15px #ffd700; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Happy Birthday, Father</h1>
+    <p id="intro">Tap to begin</p>
+    <button onclick="startExperience()">Begin</button>
+
+    <div class="poem" id="poem" style="display:none;"></div>
+    <div class="tap-indicator" id="tapHint" style="display:none;">Tap anywhere to speed up</div>
+  </div>
+
+  <script>
+    const message = `From the earliest days I can remember,
+there has always been something steady in my world.
+
+Not loud. Not demanding.
+But always present.
+
+In ways I did not fully understand before,
+you built something around me
+structure, discipline, direction.
+
+And only now does it become clear
+how much strength that truly took.
+
+You carried responsibilities without pause.
+You endured without announcement.
+
+And through it all,
+you made sure the path ahead of me
+was one I could walk.
+
+There is a quiet power in that.
+The kind that does not fade.
+
+Time passes.
+Understanding follows.
+
+And today is not simply a celebration
+it is recognition.
+
+Of effort.
+Of sacrifice.
+Of consistency.
+
+From your offspring,
+this stands as something enduring:
+A deep and lasting gratitude
+for everything you have made possible.`;
+
+    let speed = 18;
+    let fast = false;
+
+    function startExperience() {
+      document.querySelector('button').style.display = 'none';
+      document.getElementById('intro').style.display = 'none';
+      document.getElementById('poem').style.display = 'block';
+      document.getElementById('tapHint').style.display = 'block';
+
+      document.body.addEventListener('click', () => fast = true);
+
+      typeWriter(message);
+    }
+
+    function typeWriter(text) {
+      let i = 0;
+      const poemDiv = document.getElementById('poem');
+
+      function typing() {
+        if (i < text.length) {
+          poemDiv.innerHTML += text.charAt(i);
+          poemDiv.scrollTop = poemDiv.scrollHeight;
+          i++;
+          setTimeout(typing, fast ? 2 : speed);
+        } else {
+          document.getElementById('tapHint').innerText = "Tap the button below to reveal the final message";
+          showFinalButton();
+        }
+      }
+
+      typing();
+    }
+
+    function showFinalButton() {
+      const btn = document.createElement('button');
+      btn.innerText = 'Reveal Final Message';
+      btn.onclick = showFinal;
+      document.querySelector('.card').appendChild(btn);
+    }
+
+    function showFinal() {
+      const poemDiv = document.getElementById('poem');
+      poemDiv.innerHTML += "\n\n— A quiet gratitude, always. Papa. - B.Dy";
+      poemDiv.classList.add('glow');
+    }
+  </script>
+</body>
+</html>
